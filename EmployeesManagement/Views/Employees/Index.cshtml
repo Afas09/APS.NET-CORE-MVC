@@ -1,6 +1,33 @@
-﻿@{
+﻿@model List<EmployeesManagement.Models.Employee>
+@{
     ViewData["Title"] = "Empregados";
 }
 
-<h1>Secção de Empregados</h1>
-<p>Esta é a página principal da secção de Empregados.</p>
+<h1>Lista de Empregados</h1>
+<a asp-action="Create" class="btn btn-success mb-3">+ Novo Empregado</a>
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Nome</th>
+            <th>Cargo</th>
+            <th>Salário</th>
+            <th>Data de Admissão</th>
+            <th>Ações</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var empregado in Model)
+        {
+            <tr>
+                <td>@empregado.Nome</td>
+                <td>@empregado.Cargo</td>
+                <td>@empregado.Salario.ToString("C")</td>
+                <td>@empregado.DataAdmissao.ToString("dd-MM-yyyy")</td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@empregado.Id" class="btn btn-sm btn-outline-primary">Editar</a>
+                    <a asp-action="Delete" asp-route-id="@empregado.Id" class="btn btn-sm btn-outline-danger">Eliminar</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
