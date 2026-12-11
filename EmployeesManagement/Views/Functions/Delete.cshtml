@@ -1,0 +1,15 @@
+@model EmployeesManagement.Models.Function
+@{
+    ViewData["Title"] = "Eliminar Cargo";
+}
+<h1>⚠ Confirmar Eliminação</h1>
+<p>Tens a certeza que queres eliminar este cargo? Esta ação não pode ser desfeita.</p>
+<dl class="row" style="max-width:500px;">
+    <dt class="col-sm-4">Cargo</dt><dd class="col-sm-8">@Model.Cargo</dd>
+    <dt class="col-sm-4">Ativo</dt><dd class="col-sm-8">@Model.Ativo</dd>
+</dl>
+<form asp-action="Delete" method="post">
+    <input type="hidden" asp-for="Id" />
+    <button type="submit" class="btn btn-danger">Sim, eliminar</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+</form>
