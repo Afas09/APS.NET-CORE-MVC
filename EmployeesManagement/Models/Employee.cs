@@ -10,7 +10,7 @@ namespace EmployeesManagement.Models
         public string Nome { get; set; } = string.Empty;
         [Required(ErrorMessage = "O cargo é obrigatório.")]
         [StringLength(100)]
-
+        
         public string Cargo { get; set; } = string.Empty;
         [Range(1, 100000, ErrorMessage = "O salário deve ser um valor positivo.")]
 

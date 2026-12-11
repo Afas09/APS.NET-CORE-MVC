@@ -13,5 +13,7 @@ namespace EmployeesManagement.Data
         public DbSet<Department> Departments { get; set; }
 
         public DbSet<Function> Functions { get; set; }
+
+        public DbSet<Service> Services { get; set; }
     }
 }

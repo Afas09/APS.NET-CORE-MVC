@@ -1,0 +1,16 @@
+@model EmployeesManagement.Models.Service
+@{
+    ViewData["Title"] = "Eliminar Serviço";
+}
+<h1>⚠ Confirmar Eliminação</h1>
+<p>Tens a certeza que queres eliminar este serviço? Esta ação não pode ser desfeita.</p>
+<dl class="row" style="max-width:500px;">
+    <dt class="col-sm-4">Servico</dt><dd class="col-sm-8">@Model.Servico</dd>
+    <dt class="col-sm-4">ValorHora</dt><dd class="col-sm-8">@Model.ValorHora.ToString("C")</dd>
+    <dt class="col-sm-4">Ativo</dt><dd class="col-sm-8">@Model.Ativo</dd>
+</dl>
+<form asp-action="Delete" method="post">
+    <input type="hidden" asp-for="Id" />
+    <button type="submit" class="btn btn-danger">Sim, eliminar</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+</form>
